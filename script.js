@@ -7,6 +7,7 @@ let result = document.getElementById("result");
 let totalProducts = document.getElementById("total-products");
 let totalStock = document.getElementById("total-stock");
 let lowStockCount = document.getElementById("low-stock-count");
+let searchProduct = document.getElementById("search-product");
 
 inventory.sort(function(a, b) {
     return a.name.localeCompare(b.name);
