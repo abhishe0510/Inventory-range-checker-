@@ -15,43 +15,57 @@ inventory.sort(function(a, b) {
 
 
 
-function displayProducts() {
+function displayProducts(searchText = "") {
 
     inventoryList.innerHTML = "";
 
+    let count = 0;
+
     for (let i = 0; i < inventory.length; i++) {
 
-        let product = document.createElement("div");
+        if (inventory[i].name.toLowerCase().includes(searchText.trim().toLowerCase())) {
 
-        product.className = "product";
+            count++;
 
-        let status = "";
-        let stockClass = "";
+            let product = document.createElement("div");
 
-        if (inventory[i].stock === 0) {
-            status = "Out of Stock";
-            stockClass = "out-of-stock";
+            product.className = "product";
+
+            let status = "";
+            let stockClass = "";
+
+            if (inventory[i].stock === 0) {
+                status = "Out of Stock";
+                stockClass = "out-of-stock";
+            }
+            else if (inventory[i].stock <= 15) {
+                status = "Low Stock";
+                stockClass = "low-stock";
+            }
+            else {
+                status = "In Stock";
+                stockClass = "in-stock";
+            }
+
+            product.innerHTML =
+                "<h3>" + inventory[i].name + "</h3>" +
+                "<p class='" + stockClass + "'>Stock: " +
+                inventory[i].stock + "</p>" +
+                "<p class='" + stockClass + "'>" +
+                status + "</p>";
+
+            inventoryList.appendChild(product);
         }
-        else if (inventory[i].stock <= 15) {
-            status = "Low Stock";
-            stockClass = "low-stock";
-        }
-        else {
-            status = "In Stock";
-            stockClass = "in-stock";
-        }
+    }
 
-        product.innerHTML =
-            "<h3>" + inventory[i].name + "</h3>" +
-            "<p class='" + stockClass + "'>Stock: " +
-            inventory[i].stock + "</p>" +
-            "<p class='" + stockClass + "'>" +
-            status + "</p>";
-
-        inventoryList.appendChild(product);
+    if (count === 0) {
+        inventoryList.innerHTML = "<p>No product found.</p>";
     }
 }
 
+searchProduct.addEventListener("input", function () {
+    displayProducts(searchProduct.value);
+});
 
 function fillDropdowns() {
 
