@@ -217,4 +217,15 @@ button:hover {
     margin-bottom: 20px;
     border: 1px solid white;
     border-radius: 5px;
+    background-color: lightgrey;
+
+}
+
+.summary-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.summary-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
 }
