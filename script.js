@@ -8,6 +8,7 @@ let totalProducts = document.getElementById("total-products");
 let totalStock = document.getElementById("total-stock");
 let lowStockCount = document.getElementById("low-stock-count");
 let searchProduct = document.getElementById("search-product");
+let clearSearchButton = document.getElementById("clear-search");
 
 inventory.sort(function(a, b) {
     return a.name.localeCompare(b.name);
@@ -55,6 +56,11 @@ function displayProducts(searchText = "") {
                 status + "</p>";
 
             inventoryList.appendChild(product);
+
+            clearSearchButton.addEventListener("click", function () {
+                searchProduct.value = "";
+                displayProducts();
+            });
         }
     }
 
