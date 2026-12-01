@@ -9,6 +9,7 @@ let totalStock = document.getElementById("total-stock");
 let lowStockCount = document.getElementById("low-stock-count");
 let searchProduct = document.getElementById("search-product");
 let clearSearchButton = document.getElementById("clear-search");
+let sortStock = document.getElementById("sort-stock");
 
 inventory.sort(function(a, b) {
     return a.name.localeCompare(b.name);
@@ -57,10 +58,6 @@ function displayProducts(searchText = "") {
 
             inventoryList.appendChild(product);
 
-            clearSearchButton.addEventListener("click", function () {
-                searchProduct.value = "";
-                displayProducts();
-            });
         }
     }
 
@@ -69,9 +66,18 @@ function displayProducts(searchText = "") {
     }
 }
 
+// Search event
 searchProduct.addEventListener("input", function () {
     displayProducts(searchProduct.value);
 });
+
+
+// Clear Search event
+clearSearchButton.addEventListener("click", function () {
+    searchProduct.value = "";
+    displayProducts();
+});
+
 
 function fillDropdowns() {
 
