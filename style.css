@@ -253,3 +253,12 @@ button:hover {
     margin-bottom: 0px;
     white-space: nowrap;
 }
+
+#sort-stock {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 20px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 15px;
+}
