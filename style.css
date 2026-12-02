@@ -234,7 +234,7 @@ button:hover {
     display: flex;
     align-items: center;
     gap: 10px;
-    margin-bottom: 20px;
+    margin-bottom: 25px;
 }
 
 #search-product {
@@ -242,15 +242,17 @@ button:hover {
     min-width: 0;
     width: auto;
     padding: 10px;
-    margin-bottom: 0;
+    margin: 0;
     border: 1px solid #ccc;
     border-radius: 5px;
     background-color: lightgrey;
-
 }
 
 #clear-search {
-    margin-bottom: 0px;
+    width: 130px;
+    flex-shrink: 0;
+    margin: 0;
+    padding: 10px;
     white-space: nowrap;
 }
 
